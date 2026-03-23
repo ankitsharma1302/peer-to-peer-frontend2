@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Peer-to-Peer Study Material Sharing</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Landing (original look) -->
+  <header id="landing-page" class="page active">
+    <div class="hero-overlay"></div>
+    <nav class="nav">
+      <div class="brand">P2P <span>StudyShare</span></div>
+      <div class="nav-actions">
+        <button class="btn ghost" id="btn-login">Log in</button>
+        <button class="btn primary" id="btn-signup">Sign up</button>
+      </div>
+    </nav>
+    <div class="hero-content">
+      <h1>Peer-to-Peer Study Material Sharing</h1>
+      <p>Share notes, question papers and resources with your batchmates — fast, simple and beautiful.</p>
+      <div class="hero-cta">
+        <button class="btn primary" id="cta-signup">Get Started</button>
+        <button class="btn ghost" id="cta-explore">Explore</button>
+      </div>
+      <small class="hero-foot">College: Chhatrapati Shahu Ji Maharaj University, Kanpur • Project: BCA-5005</small>
+    </div>
+  </header>
+
+  <!-- Auth Modal -->
+  <div id="auth-modal" class="modal" aria-hidden="true">
+    <div class="modal-card">
+      <button class="close" id="auth-close">✕</button>
+      <div class="auth-forms">
+        <form id="login-form" class="form active" autocomplete="off">
+          <h2>Welcome back</h2>
+          <label>Username<input id="login-username" required placeholder="Enter username"></label>
+          <label>Password<input type="password" id="login-password" required placeholder="Enter password"></label>
+          <div class="form-row">
+            <button class="btn primary" type="submit">Login</button>
+            <button type="button" class="btn ghost" id="show-signup">Create account</button>
+          </div>
+        </form>
+
+        <form id="signup-form" class="form" autocomplete="off">
+          <h2>Create account</h2>
+          <div class="grid-2">
+            <label>First Name<input id="first-name" required></label>
+            <label>Middle Name<input id="middle-name"></label>
+            <label>Last Name<input id="last-name" required></label>
+            <label>Roll No.<input id="roll" required></label>
+          </div>
+          <div class="grid-3">
+            <label>Course
+              <select id="signup-course"><option>BCA</option><option>BBA</option></select>
+            </label>
+            <label>Semester
+              <select id="signup-sem"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+            </label>
+            <label>Section
+              <select id="signup-sec"><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select>
+            </label>
+          </div>
+          <label>Password<input type="password" id="signup-password" required placeholder="Create password"></label>
+          <div class="form-row">
+            <button class="btn primary" type="submit">Sign up</button>
+            <button type="button" class="btn ghost" id="back-to-login">Back</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <main id="main-app" class="main-app hidden">
+    <div class="topbar">
+      <button class="btn ghost" id="app-back">← Back</button>
+      <div class="welcome">Welcome, <span id="user-welcome">Student</span></div>
+      <div class="top-actions">
+        <button class="btn" id="btn-upload">Upload</button>
+        <button class="btn" id="logout-btn">Logout</button>
+      </div>
+    </div>
+
+    <section class="cards">
+      <div class="card clickable" data-view="download">
+        <div class="card-icon">⬇️</div>
+        <h3>Download</h3>
+        <p>Subject notes & question papers</p>
+      </div>
+      <div class="card clickable" data-view="upload">
+        <div class="card-icon">⬆️</div>
+        <h3>Upload</h3>
+        <p>Share your notes and papers</p>
+      </div>
+    </section>
+
+    <!-- Download view: choose Notes / QP -->
+    <section id="view-download" class="view hidden">
+      <div class="view-header">
+        <h2>Download</h2>
+        <button class="btn ghost" id="download-back">Back</button>
+      </div>
+
+      <div class="download-grid">
+        <div class="panel">
+          <h4>Subject Notes</h4>
+          <!-- Form: Course -> Semester -> Submit -->
+          <div class="select-wrap">
+            <label>Course
+              <select id="notes-course">
+                <option value="BCA">BCA</option>
+                <option value="BBA">BBA</option>
+              </select>
+            </label>
+
+            <label>Semester
+              <select id="notes-sem">
+                <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+              </select>
+            </label>
+
+            <button class="btn primary" id="notes-submit">Submit</button>
+          </div>
+
+          <div id="notes-results" class="results"></div>
+        </div>
+
+        <div class="panel">
+          <h4>Question Papers</h4>
+          <div class="select-wrap">
+            <label>Course
+              <select id="qp-course">
+                <option value="BCA">BCA</option>
+                <option value="BBA">BBA</option>
+              </select>
+            </label>
+
+            <label>Semester
+              <select id="qp-sem">
+                <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+              </select>
+            </label>
+
+            <button class="btn primary" id="qp-submit">Submit</button>
+          </div>
+
+          <div id="qp-results" class="results"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subject details view (units list for selected subject) -->
+    <section id="view-subject" class="view hidden">
+      <div class="view-header">
+        <h2 id="subject-title">Subject</h2>
+        <button class="btn ghost" id="subject-back">Back</button>
+      </div>
+      <ul id="subject-notes" class="list files-list"></ul>
+    </section>
+
+    <!-- Upload View (kept as earlier) -->
+    <section id="view-upload" class="view hidden">
+      <div class="view-header">
+        <h2>Share Your Knowledge</h2>
+        <button class="btn ghost" id="upload-back">Back</button>
+      </div>
+      <form id="upload-form" class="upload-form">
+        <label>Title<input id="up-title" required></label>
+        <label>Subject
+          <select id="up-subject"></select>
+        </label>
+        <label>Type
+          <select id="up-type"><option>Subject Notes</option><option>Question Paper</option></select>
+        </label>
+        <label>Choose File<input type="file" id="up-file" accept=".pdf,.doc,.docx,.ppt,.pptx"></label>
+        <div class="form-row">
+          <button class="btn primary" type="submit">Upload (demo)</button>
+          <button type="button" class="btn ghost" id="upload-cancel">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="footer">Built for BCA-5005 • <strong>StudyShare</strong></footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
